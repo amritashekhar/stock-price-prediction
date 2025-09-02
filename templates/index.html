@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>📈 Stock Price Prediction</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #6d08fc, #ACB6E5);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    form {
+      margin-bottom: 25px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 220px;
+      border: 2px solid #3498db;
+      border-radius: 6px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2ecc71;
+    }
+
+    input[type="submit"] {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background: #2c80b4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #3498db;
+      color: white;
+      font-size: 16px;
+    }
+
+    tr:nth-child(even) {
+      background: #f2f6fc;
+    }
+
+    tr:hover {
+      background: #d6eaf8;
+      transition: 0.3s;
+    }
+
+    td {
+      font-size: 15px;
+      color: #2c3e50;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Stock Price Prediction</h1>
+    <p>Enter a stock ticker (e.g., <b>AAPL</b>, <b>TSLA</b>) to predict the next 7 days.</p>
+    
+    <form method="POST">
+      <input type="text" name="ticker" placeholder="Enter Ticker..." required>
+      <input type="submit" value="Predict">
+    </form>
+
+    {% if predictions %}
+      <h2>📅 Next 7 Days Prediction</h2>
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Predicted Price (USD)</th>
+        </tr>
+        {% for date, price in predictions %}
+          <tr>
+            <td>{{ date }}</td>
+            <td>${{ "%.2f"|format(price) }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+
+    <div class="footer">
+      🚀 Powered by LSTM Neural Network | Data Source: Yahoo Finance
+    </div>
+  </div>
+</body>
+</html>
